@@ -3,18 +3,23 @@ package main
 import "fmt"
 
 func main() {
-	var produk, jumlah int
+	var jumlahBatch, produk, jumlah int
 	var stok, butuhBahan, biaya, laba, totalLaba float64
-	var member, lanjut string
+	var member string
 	var diskonAktif bool
 
-	lanjut = "y"
 	totalLaba = 0
 
 	fmt.Print("Masukkan stok awal bahan (kg): ")
 	fmt.Scanln(&stok)
 
-	for lanjut == "y" {
+	fmt.Print("Berapa kali batch produksi yang akan diproses? ")
+	fmt.Scanln(&jumlahBatch)
+
+	// Struktur for loop standar (menghitung dari batch ke-1 sampai jumlahBatch)
+	for i := 1; i <= jumlahBatch; i++ {
+		fmt.Printf("\n--- Batch Produksi ke-%d ---\n", i)
+
 		fmt.Print("Produk (1. Roti | 2. Kue): ")
 		fmt.Scanln(&produk)
 
@@ -47,9 +52,6 @@ func main() {
 		} else {
 			fmt.Println("Gagal: Jumlah tidak valid atau stok habis!")
 		}
-
-		fmt.Print("Lanjut produksi lagi? (y/n): ")
-		fmt.Scanln(&lanjut)
 	}
 
 	fmt.Printf("\nSelesai. Sisa Stok: %.2f kg | Total Laba: Rp %.0f\n", stok, totalLaba)
